@@ -1,0 +1,34 @@
+<div class="card-header">
+    <h3 class="title">Recent Conversations</h3>
+    <button class="menu-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+        </svg>
+    </button>
+</div>
+
+<div class="chat-body">
+    @for (msg of messages; track $index) {
+    <div class="message-row" [class.sent]="msg.type === 'sent'">
+        <div class="avatar-group">
+            <img [src]="msg.avatar" [alt]="msg.sender" class="avatar">
+            <span class="time">{{ msg.time }}</span>
+        </div>
+        <div class="message-bubble">
+            <div class="bubble-content">
+                <span class="sender">{{ msg.sender }}</span>
+                <p class="text">{{ msg.text }}</p>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+
+<div class="chat-footer">
+    <div class="input-container">
+        <input type="text" placeholder="Enter your text">
+        <button class="send-btn">Send</button>
+    </div>
+</div>

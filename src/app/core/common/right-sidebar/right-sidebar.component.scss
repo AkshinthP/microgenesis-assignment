@@ -1,0 +1,29 @@
+.right-sidebar-container {
+    width: 280px;
+    height: 2660px;
+    padding: 20px 16px;
+    background-color: #fff;
+    border-left: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+    overflow: hidden; // Keep hidden on container, but if we need scroll:
+    // If the sidebar itself was meant to scroll, we'd use auto here. 
+    // Given the fixed height 2660px, it likely extends beyond viewport and relies on window scroll.
+    // If the user meant sub-components, I'll target them below.
+}
+
+// Global scrollbar hiding for this component and children if they scroll
+::ng-deep ::-webkit-scrollbar {
+    display: none;
+}
+
+::ng-deep {
+    * {
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        scrollbar-width: none;
+        /* Firefox */
+    }
+}

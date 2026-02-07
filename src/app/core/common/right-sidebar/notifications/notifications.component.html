@@ -1,0 +1,12 @@
+<div class="notifications-container">
+    <div class="notifications-header">Notifications</div>
+    <div class="notifications-list">
+        <div class="notification-item" *ngFor="let notification of notifications">
+            <div class="icon">{{ notification.icon }}</div>
+            <div class="content">
+                <div class="title">{{ notification.title }}</div>
+                <div class="time">{{ notification.time }}</div>
+            </div>
+        </div>
+    </div>
+</div>

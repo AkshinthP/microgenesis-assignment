@@ -1,0 +1,54 @@
+:host {
+    display: block;
+    width: 248px;
+    height: 326px;
+    overflow-y: auto;
+    font-family: 'Inter', sans-serif;
+}
+
+.activities-header {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1C1C1C;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    position: relative; // For connecting lines if needed
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    .avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #eee; // Placeholder
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 12px;
+        font-size: 10px;
+        color: #555;
+    }
+
+    .content {
+        flex: 1;
+
+        .action {
+            font-size: 12px;
+            font-weight: 500;
+            color: #1C1C1C;
+            margin-bottom: 4px;
+        }
+
+        .time {
+            font-size: 12px;
+            color: #1C1C1C66;
+        }
+    }
+}

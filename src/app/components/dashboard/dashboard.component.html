@@ -1,0 +1,48 @@
+<div class="dashboard-header">
+    <h2 class="dashboard-title">Overview</h2>
+    <div class="header-actions">
+        <button class="dropdown-btn">
+            <span>Today</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+        </button>
+    </div>
+</div>
+<div class="dashboard-content">
+    <router-outlet></router-outlet>
+    <div class="dashboard-row second-row">
+        <div class="projects-container">
+            <app-total-projects></app-total-projects>
+        </div>
+        <div class="traffic-container">
+            <app-traffic-website></app-traffic-website>
+        </div>
+    </div>
+    <div class="dashboard-row third-row">
+        <div class="reviews-container">
+            <app-customer-reviews></app-customer-reviews>
+        </div>
+        <div class="spendings-container">
+            <app-spendings></app-spendings>
+        </div>
+    </div>
+    <div class="dashboard-row fourth-row">
+        <div class="tasks-container">
+            <app-tasks></app-tasks>
+        </div>
+        <div class="conversations-container">
+            <app-conversations></app-conversations>
+        </div>
+    </div>
+    <div class="dashboard-row fifth-row">
+        <div class="bestselling-container-wrapper">
+            <app-bestselling></app-bestselling>
+        </div>
+    </div>
+    <div class="dashboard-row sixth-row">
+        <div class="products-container-wrapper">
+            <app-product-main></app-product-main>
+        </div>
+    </div>
+</div>

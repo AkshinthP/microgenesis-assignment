@@ -1,0 +1,36 @@
+<div class="products-container">
+    <div class="header">
+        <h2 class="title">Products</h2>
+        <button class="menu-btn" aria-label="Menu">⋯</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th class="col-info">Info</th>
+                    <th class="col-date">Date</th>
+                    <th class="col-amount">Amount</th>
+                    <th class="col-status">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of products" class="product-row">
+                    <td class="col-info">
+                        <div class="user-info">
+                            <div class="avatar">{{ product.avatar }}</div>
+                            <span class="name">{{ product.name }}</span>
+                        </div>
+                    </td>
+                    <td class="col-date">{{ product.date }}</td>
+                    <td class="col-amount">${{ product.amount.toFixed(2) }}</td>
+                    <td class="col-status">
+                        <span class="status-badge" [ngClass]="getStatusClass(product.status)">
+                            {{ product.status }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

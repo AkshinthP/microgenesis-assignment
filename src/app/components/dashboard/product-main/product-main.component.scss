@@ -1,0 +1,238 @@
+.products-container {
+    background: #ffffff;
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    width: 892px;
+    height: 432px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .menu-btn {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 4px 8px;
+            line-height: 1;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #1a1a1a;
+            }
+        }
+    }
+
+    .table-container {
+        margin-top: 16px;
+        overflow-x: auto;
+
+        /* Hide Scrollbar */
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+        /* IE/Edge */
+
+        &::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari */
+        }
+    }
+
+    .table-wrapper {
+        flex: 1;
+        overflow: auto;
+    }
+
+    .products-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        thead {
+            tr {
+                th {
+                    text-align: left;
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: #9ca3af;
+                    padding: 12px 16px;
+                    border-bottom: 1px solid #f3f4f6;
+                    background: #ffffff;
+                    position: sticky;
+                    top: 0;
+                    z-index: 1;
+
+                    &.col-info {
+                        width: 35%;
+                    }
+
+                    &.col-date {
+                        width: 25%;
+                    }
+
+                    &.col-amount {
+                        width: 20%;
+                    }
+
+                    &.col-status {
+                        width: 20%;
+                    }
+                }
+            }
+        }
+
+        tbody {
+            .product-row {
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: #f9fafb;
+                }
+
+                &:nth-child(even) {
+                    background-color: #fafafa;
+
+                    &:hover {
+                        background-color: #f3f4f6;
+                    }
+                }
+
+                td {
+                    padding: 16px;
+                    font-size: 14px;
+                    color: #374151;
+                    border-bottom: 1px solid #f3f4f6;
+
+                    &.col-info {
+                        .user-info {
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+
+                            .avatar {
+                                width: 32px;
+                                height: 32px;
+                                border-radius: 50%;
+                                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                color: white;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: 12px;
+                                font-weight: 600;
+                                flex-shrink: 0;
+                            }
+
+                            .name {
+                                font-weight: 500;
+                                color: #1a1a1a;
+                            }
+                        }
+                    }
+
+                    &.col-date {
+                        color: #6b7280;
+                    }
+
+                    &.col-amount {
+                        font-weight: 600;
+                        color: #1a1a1a;
+                    }
+
+                    &.col-status {
+                        .status-badge {
+                            display: inline-block;
+                            padding: 6px 12px;
+                            border-radius: 16px;
+                            font-size: 12px;
+                            font-weight: 500;
+                            text-align: center;
+                            min-width: 90px;
+
+                            &.status-progress {
+                                background: #ede9fe;
+                                color: #7c3aed;
+                            }
+
+                            &.status-complete {
+                                background: #d1fae5;
+                                color: #059669;
+                            }
+
+                            &.status-pending {
+                                background: #dbeafe;
+                                color: #2563eb;
+                            }
+
+                            &.status-approved {
+                                background: #fef3c7;
+                                color: #d97706;
+                            }
+
+                            &.status-rejected {
+                                background: #f3f4f6;
+                                color: #6b7280;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+    .products-container {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-container {
+        .products-table {
+            thead {
+                display: none;
+            }
+
+            tbody {
+                .product-row {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    padding: 16px;
+                    border-bottom: 1px solid #e5e7eb;
+
+                    td {
+                        padding: 4px 0;
+                        border: none;
+
+                        &::before {
+                            content: attr(class);
+                            font-weight: 600;
+                            margin-right: 8px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

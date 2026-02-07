@@ -1,0 +1,13 @@
+<h3 class="card-title">Traffic by Website</h3>
+<div class="traffic-list">
+    @for (item of trafficData; track item.name) {
+    <div class="traffic-item">
+        <span class="site-name">{{ item.name }}</span>
+        <div class="progress-bar">
+            <div class="segment filled" [style.width.%]="item.value"></div>
+            <div class="segment" [style.width.%]="20"></div>
+            <div class="segment" [style.width.%]="10"></div>
+        </div>
+    </div>
+    }
+</div>

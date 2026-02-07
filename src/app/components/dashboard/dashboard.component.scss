@@ -1,0 +1,91 @@
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    margin-bottom: 24px;
+    width: 892px;
+    box-sizing: border-box;
+
+    .dashboard-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1c1c1c;
+    }
+
+    .header-actions {
+        .dropdown-btn {
+            background: #F7F9FB;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #1c1c1c;
+            cursor: pointer;
+        }
+    }
+}
+
+.dashboard-content {
+    width: 100%;
+
+    .dashboard-row {
+        display: flex;
+        gap: 24px;
+        width: 892px;
+        margin-top: 24px;
+
+        &.second-row {
+            .projects-container {
+                width: 636px;
+                height: 330px;
+            }
+
+            .traffic-container {
+                width: 232px;
+                height: 330px;
+            }
+        }
+
+        &.third-row {
+            .reviews-container {
+                width: 434px;
+                height: 420px;
+            }
+
+            .spendings-container {
+                width: 434px;
+                height: 420px;
+            }
+        }
+
+        &.fourth-row {
+            height: 477px;
+
+            .tasks-container {
+                width: 434px;
+                height: 477px;
+            }
+
+            .conversations-container {
+                width: 434px;
+                height: 477px;
+            }
+        }
+
+        &.fifth-row {
+            .bestselling-container-wrapper {
+                width: 892px;
+            }
+        }
+
+        &.sixth-row {
+            .products-container-wrapper {
+                width: 892px;
+            }
+        }
+    }
+}

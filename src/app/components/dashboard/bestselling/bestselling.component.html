@@ -1,0 +1,54 @@
+<div class="bestselling-header">
+    <h3 class="title">10 Best Selling Product</h3>
+</div>
+
+<div class="carousel-container">
+    <!-- Prev Arrow -->
+    <button class="nav-btn prev" (click)="prev()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+    </button>
+
+    <div class="products-wrapper">
+        <div class="products-track" [style.width.%]="(products.length / 3) * 100"
+            [style.transform]="'translateX(' + (-currentIndex() * (100 / products.length)) + '%)'">
+
+            @for (product of products; track $index) {
+            <div class="product-card" [style.width.%]="100 / products.length">
+                <div class="image-container">
+                    <div class="placeholder-image"></div>
+                    <img [src]="product.image" [alt]="product.name" style="display: none;"> <!-- Placeholder active -->
+                    @if (product.sale) {
+                    <div class="sale-tag">Sale</div>
+                    }
+                </div>
+                <div class="product-info">
+                    <h4 class="product-name">{{ product.name }}</h4>
+                    <div class="price-row">
+                        <span class="original-price">{{ product.originalPrice }}</span>
+                        <span class="current-price">{{ product.price }}</span>
+                    </div>
+                    <div class="rating">
+                        @for (star of [1,2,3,4,5]; track star) {
+                        <svg width="12" height="12" viewBox="0 0 24 24"
+                            [attr.fill]="star <= product.rating ? '#FFC107' : 'none'"
+                            [attr.stroke]="star <= product.rating ? '#FFC107' : '#D1D1D1'" stroke-width="2">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Next Arrow -->
+    <button class="nav-btn next" (click)="next()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+    </button>
+</div>

@@ -1,0 +1,105 @@
+.app-header {
+    width: 948px;
+    height: 68px;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+
+    .header-left {
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+
+            .icon {
+                color: #1c1c1c;
+                display: flex;
+                align-items: center;
+            }
+
+            .text {
+                &.muted {
+                    color: rgba(28, 28, 28, 0.4);
+                }
+
+                &.active {
+                    color: #1c1c1c;
+                }
+            }
+
+            .separator {
+                color: rgba(28, 28, 28, 0.2);
+            }
+        }
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .search-container {
+            position: relative;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 6px 12px;
+            gap: 8px;
+            width: 160px;
+
+            .search-icon {
+                color: rgba(28, 28, 28, 0.2);
+                display: flex;
+            }
+
+            input {
+                background: transparent;
+                border: none;
+                outline: none;
+                font-size: 14px;
+                color: #1c1c1c;
+                width: 100%;
+                font-family: 'Inter', sans-serif;
+
+                &::placeholder {
+                    color: rgba(28, 28, 28, 0.2);
+                }
+            }
+
+            .shortcut {
+                color: rgba(28, 28, 28, 0.2);
+                font-size: 12px;
+            }
+        }
+
+        .action-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .icon-btn {
+                background: transparent;
+                border: none;
+                padding: 4px;
+                cursor: pointer;
+                color: #1c1c1c;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 4px;
+                transition: background 0.2s;
+
+                &:hover {
+                    background: rgba(0, 0, 0, 0.05);
+                }
+            }
+        }
+    }
+}

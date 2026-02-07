@@ -1,0 +1,10 @@
+<div class="activities-header">Activities</div>
+<div class="activities-list">
+    <div class="activity-item" *ngFor="let activity of activities">
+        <div class="avatar">{{ activity.avatar }}</div>
+        <div class="content">
+            <div class="action">{{ activity.action }}</div>
+            <div class="time">{{ activity.time }}</div>
+        </div>
+    </div>
+</div>

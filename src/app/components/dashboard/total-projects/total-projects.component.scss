@@ -1,0 +1,106 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .tabs {
+        display: flex;
+        gap: 16px;
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-size: 12px;
+            color: rgba(28, 28, 28, 0.4);
+            cursor: pointer;
+            padding: 0;
+            font-weight: 500;
+
+            &.active {
+                color: #1C1C1C;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .legend {
+        display: flex;
+        gap: 16px;
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            .dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+
+                &.black {
+                    background: #1C1C1C;
+                }
+
+                &.blue {
+                    background: #A8C5DA;
+                }
+            }
+
+            .label {
+                font-size: 12px;
+                color: #1C1C1C;
+            }
+        }
+    }
+}
+
+.chart-container {
+    display: flex;
+    gap: 16px;
+    height: 180px;
+
+    .y-axis {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: 10px;
+        color: rgba(28, 28, 28, 0.4);
+        padding-bottom: 24px; // Align with x-axis
+    }
+
+    .chart-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        svg {
+            flex: 1;
+            width: 100%;
+        }
+
+        .x-axis {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding: 0 10px;
+
+            span {
+                font-size: 10px;
+                color: rgba(28, 28, 28, 0.4);
+            }
+        }
+    }
+}
